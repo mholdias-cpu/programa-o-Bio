@@ -1,4 +1,4 @@
-#Exercício 1: Ordenação de abundâncias
+#Exercício 1: Ordenação de abundâncias ##################################################################################################################################################################################
 
 # Dados iniciais - lista
 
@@ -40,7 +40,7 @@ print(abundancia)
 
 
 
-#Exercicio 2: Encontrando o menor elemento
+#Exercicio 2: Encontrando o menor elemento ##################################################################################################################################################################################
 
 
 temperatura <- c(28.3, 24.1, 31.7, 22.8, 26.5, 29.2)
@@ -60,7 +60,7 @@ menor <- temperatura[i]
 print(menor)
 
 
-#Exercício 3:
+#Exercício 3: ##########################################################################################################################################################################################################
 #Nesse usei parcialmente o código do exercício 2 e criei um novo vetor ordenado ao invés de ordenar o vetor original
 
 # Vetor inicial
@@ -97,7 +97,7 @@ print("Vetor em ordem crescente:")
 print(ordenado)
 
 
-#Exercício 4: Ordenação com correspondencias. Ordenei o vetor "especie" na ordem de peso correlacionando ao vetor "peso". 
+#Exercício 4: Ordenação com correspondencias. Ordenei o vetor "especie" na ordem de peso correlacionando ao vetor "peso". ###########################################################################################
 
 especie <- c("Onca", "Anta", "Capivara", "Tamandua", "Lobo-guara")
 peso <- c(75, 180, 45, 5, 25)
@@ -137,7 +137,102 @@ posicao <- i
 print(especie_ordenada)
 print(peso_ordenado)
 
-#Exercício 5: Generalizando ordenações utilizando funções
+#Exercício 5: Generalizando ordenações utilizando funções ##############################################################################################################################################################
+
+# Dados iniciais
+especie <- c("Onca", "Anta", "Capivara", "Tamandua", "Lobo-guara")
+abundancia <- c(4, 2, 18, 7, 11)
+area <- c(300, 1500, 200, 80, 500)
+
+
+# Criar a função de ordenação
+ordenar_dados <- function(especie, abundancia, area, criterio) {
+
+  # Escolher o critério de ordenação
+  if (criterio == "abundancia") {
+    valores <- abundancia
+    decrescente <- TRUE
+
+  } else if (criterio == "area") {
+    valores <- area
+    decrescente <- FALSE
+
+  } else {
+    stop("Critério inválido!")
+  }
+
+  # Criar vetores para armazenar os resultados
+  especie_ordenada <- c()
+  abundancia_ordenada <- c()
+  area_ordenada <- c()
+
+  # Repetir enquanto houver elementos
+  while (length(valores) > 0) {
+
+    # Assumir que o primeiro elemento é o escolhido
+    posicao <- 1
+
+    # Procurar o elemento que deve vir primeiro
+    if (length(valores) > 1) {
+
+    for (i in 2:length(valores)) {
+
+    if (decrescente == TRUE) {
+
+    if (valores[i] > valores[posicao]) {
+    posicao <- i
+    }
+
+    } else {
+
+    if (valores[i] < valores[posicao]) {
+    posicao <- i
+    }
+    }
+    }
+    }
+
+  # Guardar os dados correspondentes
+  especie_ordenada <- c(especie_ordenada, especie[posicao])
+  abundancia_ordenada <- c(abundancia_ordenada, abundancia[posicao])
+  area_ordenada <- c(area_ordenada, area[posicao])
+
+  # Remover os elementos da mesma posição
+  especie <- especie[-posicao]
+  abundancia <- abundancia[-posicao]
+  area <- area[-posicao]
+  valores <- valores[-posicao]
+  }
+
+# Retorna os resultados organizados
+
+return(data.frame(
+especie = especie_ordenada,
+abundancia = abundancia_ordenada,
+area = area_ordenada
+))
+}
+
+
+# Teste 1: Maior abundância primeiro
+resultado_abundancia <- ordenar_dados(
+especie, abundancia, area, "abundancia"
+)
+
+print("Ordenação por maior abundância:")
+print(resultado_abundancia)
+
+
+# Teste 2: Menor área primeiro
+resultado_area <- ordenar_dados(
+especie, abundancia, area, "area"
+)
+
+print("Ordenação por menor área:")
+print(resultado_area)
+
+
+
 
 
 
