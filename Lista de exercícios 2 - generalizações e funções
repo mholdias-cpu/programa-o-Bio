@@ -147,4 +147,316 @@ print(resultado3)
 
 #Exércicio 3 #################################################################################################################################################################################################################
 
+# Dados que a questão deu:
+
+especie <- c("Onca", "Anta", "Capivara", "Tamandua", "Lobo-guara")
+abundancia <- c(4, 2, 18, 7, 11)
+area <- c(300, 1500, 200, 80, 500)
+
+
+# Função para ordenar os dados:
+
+ordenar_dados <- function(especie, abundancia, area, criterio) {
+
+  # Escolher a variável de ordenação
+  if (criterio == 1) {
+    valores <- abundancia
+
+  } else if (criterio == 2) {
+    valores <- area
+
+  } else {
+    stop("Critério inválido! Digite 1 ou 2.")
+  }
+
+  # Foram criados vetores para armazenar os resultados:
+
+  especie_ordenada <- c()
+  abundancia_ordenada <- c()
+  area_ordenada <- c()
+
+  # Ordenar os dados:
+
+  while (length(valores) > 0) {
+
+    posicao <- 1
+
+    if (length(valores) > 1) {
+      for (i in 2:length(valores)) {
+
+        if (criterio == 1) {
+          if (valores[i] > valores[posicao]) {
+            posicao <- i
+          }
+
+        } else if (criterio == 2) {
+          if (valores[i] < valores[posicao]) {
+            posicao <- i
+          }
+        }
+      }
+    }
+
+    # Armazenar os dados correspondentes:
+
+    especie_ordenada <- c(especie_ordenada, especie[posicao])
+    abundancia_ordenada <- c(abundancia_ordenada, abundancia[posicao])
+    area_ordenada <- c(area_ordenada, area[posicao])
+
+    # Remover os elementos selecionados:
+
+    especie <- especie[-posicao]
+    abundancia <- abundancia[-posicao]
+    area <- area[-posicao]
+    valores <- valores[-posicao]
+  }
+
+  # Retornar os resultados:
+
+  return(data.frame(
+    especie = especie_ordenada,
+    abundancia = abundancia_ordenada,
+    area = area_ordenada
+  ))
+}
+
+
+#Perguntar ao usuário qual critério deseja utilizar. Para utilizar o critério de abundância o usuário digite 1 ou 2 para área. 
+
+criterio <- as.numeric(readline(
+  "Escolha o critério: 1 para abundância ou 2 para área: "
+))
+
+# Executar a função com o critério escolhido
+
+resultado <- ordenar_dados(
+  especie,
+  abundancia,
+  area,
+  criterio
+)
+
+# Apresentar os resultados
+
+print(resultado)
+
+#Exercício 4  #################################################################################################################################################################################################################
+
+
+# Dados que a questão deu
+
+especie <- c("Onca", "Anta", "Capivara", "Tamandua", "Lobo-guara")
+abundancia <- c(4, 2, 18, 7, 11)
+area <- c(300, 1500, 200, 80, 500)
+
+
+# Função de ordenar dados
+
+ordenar_dados <- function(especie, abundancia, area, criterio, decrescente) {
+
+  # Escolher a variável de ordenação
+  if (criterio == "abundancia") {
+    valores <- abundancia
+
+  } else if (criterio == "area") {
+    valores <- area
+
+  } else {
+    stop("Critério inválido!")
+  }
+
+  # vetores para armazenar os resultados
+
+  especie_ordenada <- c()
+  abundancia_ordenada <- c()
+  area_ordenada <- c()
+
+  # Ordenar os dados
+  while (length(valores) > 0) {
+
+    posicao <- 1
+
+    if (length(valores) > 1) {
+    for (i in 2:length(valores)) {
+
+    # Escolher a direção da ordenação
+    if (decrescente == TRUE) {
+
+    if (valores[i] > valores[posicao]) {
+    posicao <- i
+    }
+
+    } else {
+
+    if (valores[i] < valores[posicao]) {
+    posicao <- i
+    }
+    }
+    }
+    }
+
+    # Armazenar os dados correspondentes
+    especie_ordenada <- c(especie_ordenada, especie[posicao])
+    abundancia_ordenada <- c(abundancia_ordenada, abundancia[posicao])
+    area_ordenada <- c(area_ordenada, area[posicao])
+
+    # Remover os elementos selecionados
+    especie <- especie[-posicao]
+    abundancia <- abundancia[-posicao]
+    area <- area[-posicao]
+    valores <- valores[-posicao]
+    }
+
+   # Retornar os resultados
+   return(data.frame(
+   especie = especie_ordenada,
+    abundancia = abundancia_ordenada,
+   area = area_ordenada
+  ))
+}
+
+
+# Teste 1: Abundância em ordem crescente
+
+resultado1 <- ordenar_dados(
+  especie,
+  abundancia,
+  area,
+  criterio = "abundancia",
+  decrescente = FALSE
+)
+
+print(resultado1)
+
+
+# Teste 2: Abundância em ordem decrescente
+
+resultado2 <- ordenar_dados(
+  especie,
+  abundancia,
+  area,
+  criterio = "abundancia",
+  decrescente = TRUE
+)
+
+print(resultado2)
+
+
+# Teste 3: Área em ordem crescente
+
+resultado3 <- ordenar_dados(
+  especie,
+  abundancia,
+  area,
+  criterio = "area",
+  decrescente = FALSE
+)
+
+print(resultado3)
+
+
+# Teste 4: Área em ordem decrescente
+
+resultado4 <- ordenar_dados(
+  especie,
+  abundancia,
+  area,
+  criterio = "area",
+  decrescente = TRUE
+)
+
+print(resultado4)
+
+
+Exercício 5 ##################################################################################################################################################################################################################
+
+
+# Dados da questão
+
+especie <- c("Onca", "Anta", "Capivara", "Tamandua", "Lobo-guara")
+
+abundancia <- c(4, 2, 18, 7, 11)
+
+area <- c(300, 1500, 200, 80, 500)
+
+
+# Função para ordenar por qualquer critério 
+
+ordenar <- function(dados, criterio, decrescente = FALSE) {
+
+  # Verificar se os vetores possuem o mesmo tamanho
+
+  if (length(dados) != length(criterio)) {
+    stop("Os vetores devem possuir o mesmo tamanho!")
+  }
+
+  # Criar vetor para armazenar os resultados
+
+  dados_ordenados <- c()
+
+  # Ordenar os dados
+
+  while (length(criterio) > 0) {
+
+  posicao <- 1
+
+  if (length(criterio) > 1) {
+  for (i in 2:length(criterio)) {
+
+  # Escolher a direção da ordenação
+
+  if (decrescente == TRUE) {
+
+  if (criterio[i] > criterio[posicao]) {
+  posicao <- i
+  }
+
+  } else {
+
+  if (criterio[i] < criterio[posicao]) {
+  posicao <- i
+  }
+  }
+   }
+  }
+
+  # Armazenar o dado correspondente
+  dados_ordenados <- c(dados_ordenados, dados[posicao])
+
+  # Remover o elemento selecionado
+  dados <- dados[-posicao]
+  criterio <- criterio[-posicao]
+  }
+
+  # Retornar os dados ordenados
+  return(dados_ordenados)
+}
+
+
+# Teste 1: Ordenar espécies pela abundância
+
+resultado_abundancia <- ordenar(
+  dados = especie,
+  criterio = abundancia,
+  decrescente = TRUE
+)
+
+print("Ordenação por abundância:")
+print(resultado_abundancia)
+
+
+# Teste 2: Ordenar espécies pela área
+
+resultado_area <- ordenar(
+dados = especie,
+criterio = area,
+decrescente = FALSE
+)
+
+print("Ordenação por área:")
+print(resultado_area)
+
+
+
+
 
