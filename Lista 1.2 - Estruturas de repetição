@@ -1,1 +1,89 @@
 
+#Exercício 1
+
+# Entrada: número a ser verificado
+n <- readline ("digite um número: ")
+
+# Inicialização
+primo <- TRUE
+
+# Verificação dos possíveis divisores
+if (n <= 1) {
+  primo <- FALSE
+} else {
+  for (i in 2:floor(sqrt(n))) {
+    if (n %% i == 0) {
+      primo <- FALSE
+      break
+    }
+  }
+}
+
+# Resultado
+if (primo == TRUE) {
+  print("O número é primo")
+} else {
+  print("O número não é primo")
+}
+
+#Exercício 2
+
+
+# Entrada: quantidade de parcelas
+parcelas <- as.integer(readline("Quantas parcelas serão amostradas? "))
+
+# Inicialização do total
+total <- 0
+
+# Contagem dos indivíduos
+for (i in 1:parcelas) {
+  peixes <- as.numeric(readline(paste("Quantidade de peixes na parcela", i, ": ")))
+  total <- total + peixes
+}
+
+# Resultado
+print(paste("Total de peixes:", total))
+
+if (total >= 20) {
+  print("Meta atingida")
+} else {
+  print(paste("Meta não atingida. Faltam", 20 - total, "peixes."))
+}
+
+
+#Exercício 3
+
+
+# Entrada: quantidade de registros
+total <- as.integer(readline("Quantos registros serão avaliados? "))
+
+# Inicialização
+i <- 1
+
+# Avaliação dos registros
+while (i <= total) {
+
+  cat("\nRegistro", i, "\n")
+
+  abundancia <- as.numeric(readline("Digite a abundância: "))
+
+  coordenadas <- as.logical(readline("As coordenadas estão disponíveis? (TRUE/FALSE): "))
+
+  taxonomia_duvidosa <- as.logical(readline("A identificação taxonômica é duvidosa? (TRUE/FALSE): "))
+
+  # Verificação dos critérios
+  if (abundancia > 0 &&
+      coordenadas == TRUE &&
+      taxonomia_duvidosa == FALSE) {
+
+    print(paste("Registro", i, "- Válido"))
+
+  } else {
+
+    print(paste("Registro", i, "- Inválido"))
+
+  }
+
+  i <- i + 1
+}
+
