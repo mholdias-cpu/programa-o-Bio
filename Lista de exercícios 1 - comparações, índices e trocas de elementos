@@ -1,1 +1,146 @@
+#Exercício 1: Ordenação de abundâncias
+
+# Dados iniciais - lista
+
+especies <- c("E1", "E2", "E3", "E4", "E5")
+abundancia <- c(23, 5, 17, 42, 11)
+
+# ordenação 
+# a cada passagem, o maior valor ainda não organizado vai sendo levado para o final do vetor
+
+for (i in 1:(length(abundancia) - 1)) {
+  
+for (j in 1:(length(abundancia) - i)) {
+    
+# Verifica ordem valores
+
+if (abundancia[j] > abundancia[j + 1]) {
+      
+# Troca as abundâncias
+
+temp <- abundancia[j]
+abundancia[j] <- abundancia[j + 1]
+abundancia[j + 1] <- temp
+      
+# Troca as espécies correspondentes
+
+temp <- especies[j]
+especies[j] <- especies[j + 1]
+especies[j + 1] <- temp
+}
+}
+}
+
+# Resultado
+print("Espécies ordenadas:")
+print(especies)
+
+print("Abundâncias em ordem crescente:")
+print(abundancia)
+
+
+
+#Exercicio 2: Encontrando o menor elemento
+
+
+temperatura <- c(28.3, 24.1, 31.7, 22.8, 26.5, 29.2)
+
+#assumimos que o primeiro valor é o menor depois comparamos com o segundo. Caso o segundo seja menor: trocamos de candidato 
+#comparamos até o fim do vetor e restará o menor valor. 
+
+menor <- temperatura[1] 
+
+for (i in 2:length(temperatura)) {
+
+if (temperatura[i] < menor) {
+menor <- temperatura[i]
+}
+}
+
+print(menor)
+
+
+#Exercício 3:
+#Nesse usei parcialmente o código do exercício 2 e criei um novo vetor ordenado ao invés de ordenar o vetor original
+
+# Vetor inicial
+comprimento <- c(12.4, 8.7, 15.2, 6.3, 10.1, 9.5)
+
+# Novo vetor para armazenar os valores ordenados
+ordenado <- c()
+
+# Repetir enquanto houver elementos no vetor original
+while (length(comprimento) > 0) {
+
+# Assumimos que o primeiro elemento é o menor
+menor <- comprimento[1]
+posicao <- 1
+
+# Procuramos o menor elemento do vetor
+for (i in 2:length(comprimento)) {
+
+if (comprimento[i] < menor) {
+menor <- comprimento[i]
+posicao <- i
+}
+}
+
+# Adicionamos o menor elemento ao novo vetor
+ordenado <- c(ordenado, menor)
+
+# Removemos o menor elemento do vetor original
+comprimento <- comprimento[-posicao]
+}
+
+# Exibimos o vetor ordenado
+print("Vetor em ordem crescente:")
+print(ordenado)
+
+
+#Exercício 4: Ordenação com correspondencias. Ordenei o vetor "especie" na ordem de peso correlacionando ao vetor "peso". 
+
+especie <- c("Onca", "Anta", "Capivara", "Tamandua", "Lobo-guara")
+peso <- c(75, 180, 45, 5, 25)
+
+# Vetores para resultados
+especie_ordenada <- c()
+peso_ordenado <- c()
+
+# Repetição até o vetor esvaziar
+while (length(peso) > 0) {
+
+# Assumir que o primeiro peso é o menor
+menor <- peso[1]
+posicao <- 1
+
+# Procurar o menor peso, se houver mais de um elemento
+if ( length(peso) > 1) {
+for (i in 2:length(peso)) {
+
+if (peso[i] < menor) {
+menor <- peso[i]
+posicao <- i
+}
+}
+}
+
+# Guardar o peso e a espécie correspondente
+  peso_ordenado <- c(peso_ordenado, peso[posicao])
+  especie_ordenada <- c(especie_ordenada, especie[posicao])
+
+# Remover os dois elementos da mesma posição dos vetores
+  peso <- peso[-posicao]
+  especie <- especie[-posicao]
+}
+
+# Exibir os resultados
+print(especie_ordenada)
+print(peso_ordenado)
+
+#Exercício 5: Generalizando ordenações utilizando funções
+
+
+
+
+
 
