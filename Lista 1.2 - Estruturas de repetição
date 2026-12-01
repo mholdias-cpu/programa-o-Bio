@@ -1,5 +1,5 @@
 
-#Exercício 1
+#Exercício 1 (Exercício 11 – Números primos)
 
 # Entrada: número a ser verificado
 n <- readline ("digite um número: ")
@@ -26,7 +26,7 @@ if (primo == TRUE) {
   print("O número não é primo")
 }
 
-#Exercício 2
+#Exercício 2 (Exercício 2 – Contagem de indivíduos)
 
 
 # Entrada: quantidade de parcelas
@@ -51,7 +51,7 @@ if (total >= 20) {
 }
 
 
-#Exercício 3
+#Exercício 3 (Exercício 10 – Classificação de registros)
 
 
 # Entrada: quantidade de registros
