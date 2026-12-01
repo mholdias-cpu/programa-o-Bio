@@ -1,0 +1,150 @@
+#Exércicio 1 #################################################################################################################################################################################################################
+
+# Dados iniciais dados pela questão
+especie <- c("Onca", "Anta", "Capivara", "Tamandua", "Lobo-guara")
+peso <- c(75, 180, 45, 5, 25)
+
+# Função que ordena as espécies pela massa corporal
+ordenar_peso <- function(especie, peso) {
+
+  # Criar vetores para armazenar os resultados
+  especie_ordenada <- c()
+  peso_ordenado <- c()
+
+  # Repetir 
+  while (length(peso) > 0) {
+
+  # Considerar o primeiro peso como o menor
+    menor <- peso[1]
+    posicao <- 1
+
+    # Procurar o menor peso
+    if (length(peso) > 1) {
+      for (i in 2:length(peso)) {
+
+        if (peso[i] < menor) {
+          menor <- peso[i]
+          posicao <- i
+        }
+      }
+    }
+
+    # Adicionar a espécie e seu peso aos vetores na ordem certa
+    especie_ordenada <- c(especie_ordenada, especie[posicao])
+    peso_ordenado <- c(peso_ordenado, peso[posicao])
+
+    # Remover os elementos já selecionados
+    especie <- especie[-posicao]
+    peso <- peso[-posicao]
+  }
+
+  # Retornar os dados organizados
+  return(data.frame(
+    especie = especie_ordenada,
+    peso = peso_ordenado
+  ))
+}
+
+# Executar a função
+resultado <- ordenar_peso(especie, peso)
+
+# Mostrar o resultado
+print(resultado)
+
+
+#Exércicio 2 ##################################################################################################################################################################################################################
+
+
+# Função para ordenar as espécies pela massa corporal
+ordenar_peso <- function(especie, peso) {
+
+  especie_ordenada <- c()
+  peso_ordenado <- c()
+
+  while (length(peso) > 0) {
+
+    menor <- peso[1]
+    posicao <- 1
+
+    if (length(peso) > 1) {
+      for (i in 2:length(peso)) {
+
+        if (peso[i] < menor) {
+          menor <- peso[i]
+          posicao <- i
+        }
+      }
+    }
+
+    especie_ordenada <- c(especie_ordenada, especie[posicao])
+    peso_ordenado <- c(peso_ordenado, peso[posicao])
+
+    especie <- especie[-posicao]
+    peso <- peso[-posicao]
+  }
+
+  return(data.frame(
+    especie = especie_ordenada,
+    peso = peso_ordenado
+  ))
+}
+
+
+# TESTE 1: Dados fornecidos no exercício
+
+especie <- c(
+  "Jaguatirica",
+  "Veado",
+  "Queixada",
+  "Tatu",
+  "Ariranha",
+  "Paca"
+)
+
+peso <- c(14, 65, 32, 4, 20, 8)
+
+resultado1 <- ordenar_peso(especie, peso)
+
+print("Resultado do primeiro teste:")
+print(resultado1)
+
+
+# TESTE 2: Conjunto de dados criado 
+
+especie2 <- c(
+  "Capivara",
+  "Lobo-guara",
+  "Anta",
+  "Tamandua",
+  "Onca"
+)
+
+peso2 <- c(50, 25, 180, 5, 75)
+
+resultado2 <- ordenar_peso(especie2, peso2)
+
+print("Resultado do segundo teste:")
+print(resultado2)
+
+
+# TESTE 3: Conjunto de dados criado 
+
+especie3 <- c(
+  "Macaco-prego",
+  "Arara",
+  "Tucano",
+  "Cascavel",
+  "Teiú"
+)
+
+peso3 <- c(2, 0.8, 0.5, 1, 3)
+
+resultado3 <- ordenar_peso(especie3, peso3)
+
+print("Resultado do terceirop teste:")
+print(resultado3)
+
+
+#Exércicio 3 #################################################################################################################################################################################################################
+
+
