@@ -1,1 +1,46 @@
+# Exercício 1 (1 da lista)
+
+
+temperatura <- as.numeric(readline("Digite a temperatura da água (°C): "))
+
+if (temperatura > 25) {
+  print("Temperatura elevada")
+} else {
+  print("Temperatura dentro do limite")
+}
+
+
+
+
+# Exercício 2 (2 da lista)
+
+peixes <- as.numeric(readline ("Digite p número de peixes capturados: "))
+
+faltam <- 20 - peixes
+
+if (peixes >= 20) {
+  print("Meta atingida")
+} else {
+  print(paste("Meta não atingida. Faltam", faltam, "peixes."))
+}
+
+
+
+
+# Exercício 3 (14 da lista)
+
+numero <- as.numeric(readline("Digite o número: "))
+
+parte1 <- numero %/% 100
+parte2 <- numero %% 100
+
+soma <- parte1 + parte2
+resultado <- soma^2
+
+# Saída: verificação da propriedade
+if (resultado == numero) {
+  print("O número apresenta a propriedade de 3025")
+} else {
+  print("O número não apresenta a propriedade de 3025")
+}
 
